@@ -4,6 +4,14 @@ Chrome extension (Manifest V3) to export Discord channels, DMs, threads, and ser
 
 **Not affiliated with Discord Inc.** Automating a user account may violate Discord's Terms of Service. Use responsibly.
 
+## Links
+
+| | |
+|--|--|
+| **Privacy policy** | https://satianurag.github.io/distools/privacy-policy.html |
+| **Support / bugs** | https://github.com/Satianurag/distools/issues |
+| **Chrome Web Store upload zip** | [Releases](https://github.com/Satianurag/distools/releases) |
+
 ## Install (development)
 
 1. Clone this repo.
@@ -20,26 +28,19 @@ Chrome extension (Manifest V3) to export Discord channels, DMs, threads, and ser
 - **Streaming export** — writes in batches so large channels stay stable.
 - **Consent-gated** session use; revoke anytime in Settings.
 
-## Privacy
+## Build store zip
 
-- [Privacy policy](https://satianurag.github.io/distools/privacy-policy.html) (for Chrome Web Store and users).
-- All export data stays on your device. Only Discord's API/CDN is contacted.
+```bash
+bash scripts/build-release.sh
+```
 
-## Project structure
+Produces `distools-<version>.zip` for Chrome Web Store upload (extension files only).
 
-| File | Role |
-|------|------|
-| `manifest.json` | Extension manifest (MV3) |
-| `background.js` | API paging, auth capture, export orchestration |
-| `sidepanel.html` / `popup.js` | Main UI |
-| `export.html` / `export.js` | Folder streaming export tab |
-| `import.html` / `import.js` | Data package converter |
-| `formats.js` | HTML / JSON / TXT / CSV serializers |
-| `consent.js` | Data-use consent gate |
+## Chrome Web Store submission
 
-## Chrome Web Store
+Copy-paste dashboard text: [`store-listing/DASHBOARD_COPY.md`](store-listing/DASHBOARD_COPY.md)
 
-Listing assets and submission notes: see `store-listing/SUBMISSION.md`.
+**Still manual:** screenshots (1280×800).
 
 ## License
 

@@ -5,8 +5,5 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Build / release artifacts (ship source, not zips)
-*.zip
-
-# Local scripts (optional dev only)
-scripts/
+# Build / release artifacts (ship source, not upload zips in git)
+distools-*.zip

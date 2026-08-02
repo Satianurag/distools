@@ -1,0 +1,26 @@
+name: Support
+description: Questions, bugs, or privacy requests for Distools
+title: "[Support]: "
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for using Distools. Include your Chrome version and what you tried.
+        **Not affiliated with Discord Inc.**
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Export failed / error message
+        - Chrome Web Store / privacy
+        - Feature request
+        - Other
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: What channel/server, export type, error text...
+    validations:
+      required: true
