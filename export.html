@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export — Distools</title>
+<link rel="stylesheet" href="panel.css">
+<style>
+  body { min-height: 100vh; display: flex; justify-content: center; }
+  .card { width: 640px; max-width: calc(100vw - 32px); margin: 40px 16px; }
+  .card h1 { font-size: 20px; margin: 0 0 6px; }
+  .row-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .row-btns button { flex: 1; min-width: 140px; }
+  .progress-label { font-size: 12px; color: rgba(255,255,255,.55); margin: 14px 0 6px; }
+  .note { margin-top: 16px; font-size: 12px; color: rgba(255,255,255,.45); line-height: 1.5; }
+  .note .warn { color: #E9A197; }
+</style>
+</head>
+<body class="sidepanel">
+<div class="card wrap">
+  <h1>Export in progress</h1>
+  <div class="tag">Streaming straight to your folder — one batch at a time, memory stays flat.</div>
+
+  <div id="info" class="channel">Preparing…</div>
+
+  <div class="row-btns">
+    <button id="startBtn">Choose folder &amp; start</button>
+    <button id="cancelBtn" class="secondary danger" disabled>Cancel</button>
+  </div>
+
+  <div id="progressLabel" class="progress-label"></div>
+  <div id="bar" class="bar"><i></i></div>
+  <div id="status" class="status"></div>
+
+  <div class="note">
+    <span id="keepNote">Keep this tab open until finished — closing stops the download.</span><br>
+    <span class="warn">Server exports can be resumed from Distools if interrupted.</span>
+  </div>
+</div>
+<div id="consent" class="consent" hidden>
+  <h2>What Distools reads</h2>
+  <p>When you agree below, Distools may read your Discord <b>session authorization header</b> from API requests your browser already sends to discord.com, so it can call Discord's API for the export you requested.</p>
+  <p>It also reads the <b>messages, attachments, author names and reactions</b> you export. Everything stays on this device. Nothing is sent to any server other than Discord's own API.</p>
+  <p>The session header is kept in browser <b>session storage</b> for up to 30 minutes while you use the extension. It is cleared when you close the browser, reload or update this extension, or when Discord rejects the session. It is never written into exported files.</p>
+  <label class="check" for="consentOk"><input type="checkbox" id="consentOk"><span>I understand and agree</span></label>
+  <button id="consentBtn" disabled>Continue</button>
+</div>
+<script type="module" src="export.js"></script>
+</body>
+</html>

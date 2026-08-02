@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distools — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.6 system-ui, sans-serif; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+  p, li { color: rgba(0,0,0,.8); }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111; color: #eee; }
+    p, li { color: rgba(255,255,255,.8); }
+  }
+</style>
+</head>
+<body>
+<h1>Privacy Policy for Distools</h1>
+<p><strong>Effective date:</strong> August 2, 2026</p>
+<p>
+  Distools is a Chrome extension that exports Discord channels, direct messages, threads,
+  and server content to files on your own computer. This policy describes what data the
+  extension handles and how.
+</p>
+
+<h2>What data Distools handles</h2>
+<ul>
+  <li><strong>Discord session authorization header</strong> — read from API requests your browser already sends to discord.com after you accept the in-product data-use notice. Used only to authenticate export requests to Discord's API.</li>
+  <li><strong>Discord messages and metadata</strong> — message text, timestamps, authors, reactions, embeds, and attachment metadata for channels, DMs, or servers you choose to export.</li>
+  <li><strong>Attachments</strong> — when you enable file download, attachment files are fetched from Discord's CDN and saved locally.</li>
+  <li><strong>Consent record</strong> — whether you accepted the data-use notice, stored in <code>chrome.storage.local</code> on your device.</li>
+</ul>
+
+<h2>How we use data</h2>
+<p>
+  All processing happens <strong>locally in your browser</strong>. Distools does not operate
+  backend servers. Data is used only to:
+</p>
+<ul>
+  <li>Export the Discord conversations you select into HTML, JSON, or TXT on your disk;</li>
+  <li>Download attachments you opt into, saved next to your export;</li>
+  <li>Remember your data-use consent choice.</li>
+</ul>
+<p>
+  We do <strong>not</strong> sell, rent, or use your data for advertising, credit decisions,
+  or profiling.
+</p>
+
+<h2>Where data is stored</h2>
+<ul>
+  <li><strong>Session credentials</strong> — held in Chrome <code>chrome.storage.session</code> for up to 30 minutes while the extension is in use, or until Discord rejects the session, you close the browser, reload the extension, or update it.</li>
+  <li><strong>Consent flag</strong> — stored in <code>chrome.storage.local</code> on your device until you clear extension data or uninstall.</li>
+  <li><strong>Exports</strong> — written only to folders you choose via the File System Access API. Distools does not upload exports anywhere.</li>
+</ul>
+
+<h2>Third parties</h2>
+<p>
+  Distools communicates only with <strong>Discord's official API and CDN</strong>
+  (<code>discord.com</code>, <code>cdn.discordapp.com</code>, <code>media.discordapp.net</code>)
+  using your existing logged-in session. No other third parties receive your data.
+</p>
+
+<h2>Web browsing / request data</h2>
+<p>
+  To authenticate exports, Distools passively observes outbound request headers on
+  <code>discord.com/api/*</code> after you consent. This is required for the export feature
+  described in the extension UI and store listing. This data is not used for any other purpose.
+</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>You must accept the in-product data-use notice before any session data is collected.</li>
+  <li>You choose which channel, DM, or server to export and whether to include attachments.</li>
+  <li>You can remove consent by clearing Distools data in <code>chrome://extensions</code> or uninstalling the extension.</li>
+</ul>
+
+<h2>Security</h2>
+<p>
+  All communication with Discord uses HTTPS. Session headers are not written into exported
+  files. Do not share your Discord session or export folders with others.
+</p>
+
+<h2>Discord Terms of Service</h2>
+<p>
+  Automating a Discord user account may violate Discord's Terms of Service and can result in
+  account action. Distools is not affiliated with Discord Inc. Use at your own risk.
+</p>
+
+<h2>Children</h2>
+<p>Distools is not directed at children under 13.</p>
+
+<h2>Changes</h2>
+<p>
+  We may update this policy. Material changes will be reflected in the extension consent
+  notice and this page's effective date.
+</p>
+
+<h2>Contact</h2>
+<p>
+  For privacy questions, contact the developer via the support email listed on the
+  Chrome Web Store listing for Distools.
+</p>
+
+<h2>Limited Use disclosure</h2>
+<p>
+  The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+</p>
+<p>
+  Distools limits use of user data to providing and improving the export functionality
+  disclosed in the extension UI. We do not transfer user data to third parties except as
+  necessary to call Discord's API on your behalf, to comply with law, or to protect against
+  abuse.
+</p>
+</body>
+</html>

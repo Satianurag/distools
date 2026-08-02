@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Build / release artifacts (ship source, not zips)
+*.zip
+
+# Local scripts (optional dev only)
+scripts/

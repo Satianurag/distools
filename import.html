@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert Discord data package — Distools</title>
+<link rel="stylesheet" href="panel.css">
+<style>
+  body { min-height: 100vh; display: flex; justify-content: center; }
+  .card { width: 680px; max-width: calc(100vw - 32px); margin: 40px 16px; }
+  .card h1 { font-size: 20px; margin: 0 0 6px; }
+  .card .tag { margin-bottom: 18px; }
+  .row-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .row-btns button { flex: 1; min-width: 140px; }
+  .progress-wrap { margin-top: 14px; }
+  .progress-label { font-size: 12px; color: rgba(255,255,255,.55); margin-bottom: 6px; }
+</style>
+</head>
+<body class="sidepanel">
+<div class="card wrap">
+  <h1>Data package converter</h1>
+  <div class="tag">Turn Discord's official data export into readable HTML, CSV, JSON, or TXT. Works offline — no login required.</div>
+
+  <div id="info" class="channel">Pick the folder Discord sent you (extract the ZIP first).</div>
+
+  <div class="row-btns">
+    <button id="pickPkgBtn" class="secondary">1. Choose package folder</button>
+    <button id="convertBtn" disabled>2. Choose output folder &amp; convert</button>
+  </div>
+
+  <label for="importFormat">Output format</label>
+  <select id="importFormat">
+    <option value="html">HTML — readable (recommended)</option>
+    <option value="csv">CSV — spreadsheet</option>
+    <option value="json">JSON — raw</option>
+    <option value="txt">TXT — plain text</option>
+  </select>
+
+  <label class="check" for="importAll"><input type="checkbox" id="importAll" checked><span>Convert all channels found</span></label>
+
+  <div id="chanPick" class="chanlist" hidden></div>
+
+  <div class="progress-wrap">
+    <div id="progressLabel" class="progress-label"></div>
+    <div id="bar" class="bar"><i></i></div>
+  </div>
+  <div id="status" class="status"></div>
+
+  <div class="foot">Only messages <b>you authored</b> are in Discord's package. Attachment CDN links may have expired.</div>
+</div>
+<script type="module" src="import.js"></script>
+</body>
+</html>

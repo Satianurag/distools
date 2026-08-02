@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    width: 340px; margin: 0; background: #191919; color: #fff;
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { padding: 16px; }
+  h1 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+  .tag { color: rgba(255,255,255,.55); font-size: 12px; margin-bottom: 16px; }
+  .channel {
+    background: #202020; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px;
+    word-break: break-word;
+  }
+  .channel .k { color: rgba(255,255,255,.55); }
+  .channel .v { color: #5E9FE8; font-weight: 600; }
+  .channel.warn { border-color: #E97366; color: #E97366; }
+  label { display: block; font-size: 12px; color: rgba(255,255,255,.65); margin: 0 0 6px; }
+  select {
+    width: 100%; background: #202020; color: #fff; border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px; padding: 9px 10px; font-size: 14px; margin-bottom: 14px;
+  }
+  button {
+    width: 100%; min-height: 44px; border: 0; border-radius: 8px; cursor: pointer;
+    background: #2783DE; color: #fff; font-size: 14px; font-weight: 600;
+    transition: background .15s ease;
+  }
+  button:hover:not(:disabled) { background: #3a92e8; }
+  button:disabled { background: #2f2f2f; color: rgba(255,255,255,.4); cursor: default; }
+  button.secondary { background: #202020; border: 1px solid rgba(255,255,255,.2); }
+  button.secondary:hover:not(:disabled) { background: #262626; }
+  .status { margin-top: 14px; font-size: 13px; min-height: 18px; word-break: break-word; }
+  .status .count { font-size: 22px; font-weight: 700; color: #fff; }
+  .status .frac { color: rgba(255,255,255,.5); font-size: 12px; }
+  .status.err { color: #E97366; }
+  .status.done { color: #72BC8F; }
+  .bar { height: 3px; background: rgba(255,255,255,.1); border-radius: 3px; margin-top: 10px; overflow: hidden; display: none; }
+  .bar.on { display: block; }
+  .bar > i { display: block; height: 100%; width: 40%; background: #2783DE; border-radius: 3px; animation: slide 1.1s infinite ease-in-out; }
+  @keyframes slide { 0%{margin-left:-40%} 100%{margin-left:100%} }
+  .check { display: flex; align-items: center; gap: 8px; margin: -2px 0 14px; color: rgba(255,255,255,.8); font-size: 13px; cursor: pointer; }
+  .check input { width: 16px; height: 16px; accent-color: #2783DE; cursor: pointer; flex: none; }
+  .check span { user-select: none; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .tabs button { flex: 1; min-height: 34px; font-size: 12px; font-weight: 600; background: #202020; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.12); padding: 0 4px; }
+  .tabs button.active { background: #2783DE; color: #fff; border-color: #2783DE; }
+  .tabs button:hover:not(.active):not(:disabled) { background: #262626; }
+  .consent { position: fixed; inset: 0; z-index: 10; background: #191919; padding: 16px; overflow-y: auto; font-size: 13px; }
+  .consent[hidden] { display: none; }
+  .consent h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+  .consent p { margin: 0 0 8px; color: rgba(255,255,255,.7); line-height: 1.45; }
+  .consent ul { margin: 0 0 8px; padding-left: 18px; color: rgba(255,255,255,.7); line-height: 1.45; }
+  .consent li { margin-bottom: 5px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .desc { color: rgba(255,255,255,.6); font-size: 12.5px; margin: 0 0 12px; line-height: 1.45; }
+  details.filters { margin: -4px 0 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: #202020; }
+  details.filters > summary { cursor: pointer; padding: 9px 12px; font-size: 12.5px; color: rgba(255,255,255,.75); user-select: none; list-style: none; }
+  details.filters > summary::-webkit-details-marker { display: none; }
+  details.filters > summary::after { content: " ▸"; color: rgba(255,255,255,.4); }
+  details.filters[open] > summary::after { content: " ▾"; }
+  details.filters .body { padding: 0 12px 12px; }
+  details.filters .body label { margin-top: 8px; }
+  details.filters input[type="text"], details.filters input[type="date"] { width: 100%; background: #191919; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .frow { display: flex; gap: 8px; }
+  .frow > div { flex: 1; min-width: 0; }
+  .foot { margin-top: 14px; font-size: 11px; color: rgba(255,255,255,.4); line-height: 1.4; }
+  /* Server tab */
+  .listhead { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 6px; font-size: 12px; color: rgba(255,255,255,.6); }
+  .listhead a { color: #5E9FE8; cursor: pointer; text-decoration: none; }
+  .chanlist { max-height: 210px; overflow-y: auto; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: #202020; padding: 6px 8px; margin-bottom: 12px; }
+  .chanlist .cat { color: rgba(255,255,255,.4); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; margin: 8px 2px 3px; }
+  .chanlist .cat:first-child { margin-top: 2px; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 3px 2px; font-size: 12.5px; }
+  .row input { width: 15px; height: 15px; accent-color: #2783DE; cursor: pointer; flex: none; }
+  .row .cn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .ct { color: rgba(255,255,255,.4); font-size: 10.5px; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; padding: 0 4px; flex: none; }
+  .row .th { color: rgba(255,255,255,.45); font-size: 11px; flex: none; }
+  .warnrow { color: #E9A197; font-size: 11px; margin: 8px 2px 0; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Distools</h1>
+  <div class="tag">Export channels, threads or an entire server — from your own session.</div>
+
+  <div id="channelBox" class="channel">Checking current tab…</div>
+
+  <div class="tabs">
+    <button id="tab-chat" class="active" data-tab="chat">Chat</button>
+    <button id="tab-files" data-tab="files">Files only</button>
+    <button id="tab-server" data-tab="server">Server</button>
+    <button id="tab-dms" data-tab="dms">DMs</button>
+  </div>
+
+  <div class="panel active" id="panel-chat">
+  <label for="format">Export format</label>
+  <select id="format">
+    <option value="html">HTML — readable (recommended)</option>
+    <option value="json">JSON — raw data</option>
+    <option value="txt">TXT — plain text</option>
+  </select>
+
+  <details class="filters">
+    <summary>Filters (optional)</summary>
+    <div class="body">
+      <div class="frow">
+        <div><label for="fAfter">After</label><input type="date" id="fAfter"></div>
+        <div><label for="fBefore">Before</label><input type="date" id="fBefore"></div>
+      </div>
+      <label for="fUser">From user (name or ID)</label>
+      <input type="text" id="fUser" placeholder="e.g. anurag or 123456789012345678">
+      <label for="fText">Contains text</label>
+      <input type="text" id="fText" placeholder="keyword">
+      <label class="check" for="fOnlyAttach" style="margin-top:10px">
+        <input type="checkbox" id="fOnlyAttach"><span>Only messages with files</span>
+      </label>
+    </div>
+  </details>
+
+  <label class="check" for="withFiles">
+    <input type="checkbox" id="withFiles">
+    <span>Also download all attached files</span>
+  </label>
+
+  <button id="exportBtn" disabled>Choose folder &amp; export</button>
+  <div class="foot" style="margin-top:8px">Opens in its own tab and writes straight into a folder you pick, one batch at a time, so even very large channels stay fast.</div>
+  </div>
+
+  <div class="panel" id="panel-files">
+    <div class="desc">Downloads every file uploaded to this channel — no transcript, just the files. Saved into a <b>discord-&lt;channel&gt;-&lt;time&gt;-files</b> folder inside the folder you choose.</div>
+    <button id="filesBtn" disabled>Choose folder &amp; save files</button>
+  </div>
+
+  <div class="panel" id="panel-server">
+    <div class="desc">Export many channels at once — or the whole server — including threads and forum posts. Each channel/thread becomes its own transcript inside one folder, with an <b>index.html</b> to browse them all.</div>
+
+    <label for="sFormat">Export format</label>
+    <select id="sFormat">
+      <option value="html">HTML — readable (recommended)</option>
+      <option value="json">JSON — raw data</option>
+      <option value="txt">TXT — plain text</option>
+    </select>
+
+    <label class="check" for="sThreads"><input type="checkbox" id="sThreads" checked><span>Include threads &amp; forum posts</span></label>
+    <label class="check" for="sArchived"><input type="checkbox" id="sArchived" checked><span>Include archived threads (slower)</span></label>
+    <label class="check" for="sFiles"><input type="checkbox" id="sFiles"><span>Also download all attached files</span></label>
+
+    <button id="scanBtn" class="secondary" disabled>Scan this server</button>
+
+    <div id="serverResult" style="display:none; margin-top:12px">
+      <div class="listhead">
+        <span id="selCount">0 selected</span>
+        <span><a id="selAll">All</a> · <a id="selNone">None</a></span>
+      </div>
+      <div id="chanlist" class="chanlist"></div>
+      <button id="serverExportBtn">Export selected</button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-dms">
+    <div class="desc">Export your direct messages and group chats. Click <b>Load my DMs</b>, pick a conversation, then export it — same formats and file options as channels.</div>
+
+    <label for="dFormat">Export format</label>
+    <select id="dFormat">
+      <option value="html">HTML — readable (recommended)</option>
+      <option value="json">JSON — raw data</option>
+      <option value="txt">TXT — plain text</option>
+    </select>
+
+    <label class="check" for="dFiles"><input type="checkbox" id="dFiles"><span>Also download all attached files</span></label>
+
+    <button id="dmLoadBtn" class="secondary">Load my DMs</button>
+
+    <div id="dmResult" style="display:none; margin-top:12px">
+      <div class="listhead"><span id="dmCount">0 conversations</span></div>
+      <div id="dmlist" class="chanlist"></div>
+    </div>
+  </div>
+
+  <div id="status" class="status"></div>
+  <div id="bar" class="bar"><i></i></div>
+
+  <div class="foot">Exports your own conversations, using your own logged-in session, straight to your own disk. Discord's Terms of Service restrict automating a user account — be gentle with large servers. Not affiliated with Discord Inc.</div>
+</div>
+<div id="consent" class="consent" hidden>
+  <h2>What Distools reads</h2>
+  <p>When you agree below, Distools may read your Discord <b>session authorization header</b> from API requests your browser already sends to discord.com, so it can call Discord's API for the channel, DM or server you choose to export.</p>
+  <p>It also reads the <b>messages, attachments, author names and reactions</b> you export. Everything stays on this device. Nothing is sent to any server other than Discord's own API.</p>
+  <p>The session header is kept in browser <b>session storage</b> for up to 30 minutes while you use the extension. It is cleared when you close the browser, reload or update this extension, or when Discord rejects the session. It is never written into exported files.</p>
+  <label class="check" for="consentOk"><input type="checkbox" id="consentOk"><span>I understand and agree</span></label>
+  <button id="consentBtn" disabled>Continue</button>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

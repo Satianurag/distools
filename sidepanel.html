@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body class="sidepanel">
+<div class="wrap">
+  <div class="topbar">
+    <h1>Distools</h1>
+    <span id="sessionPill" class="pill warn">Checking session…</span>
+  </div>
+
+  <div id="channelBox" class="channel">Checking current tab…</div>
+
+  <div id="checkpointBox" class="checkpoint" hidden>
+    <p id="checkpointText">A server export was interrupted.</p>
+    <div class="row">
+      <button id="resumeBtn" class="secondary">Resume</button>
+      <button id="dismissCheckpointBtn" class="secondary">Dismiss</button>
+    </div>
+  </div>
+
+  <div class="action-row">
+    <button id="quickExportBtn" class="quick-btn" disabled>
+      <span>Export this channel</span>
+      <span class="quick-hint" id="quickHint">HTML · no files</span>
+    </button>
+    <button id="filesOnlyBtn" class="secondary files-only-btn" disabled>Files only</button>
+  </div>
+
+  <details class="filters">
+    <summary>Filter messages (optional)</summary>
+    <div class="body">
+      <div class="frow">
+        <div><label for="fAfter">After</label><input type="date" id="fAfter"></div>
+        <div><label for="fBefore">Before</label><input type="date" id="fBefore"></div>
+      </div>
+      <label for="fUser">From user (name or ID)</label>
+      <input type="text" id="fUser" placeholder="e.g. anurag or 123456789012345678">
+      <label for="fText">Contains text</label>
+      <input type="text" id="fText" placeholder="keyword">
+      <label class="check" for="fOnlyAttach" style="margin-top:10px">
+        <input type="checkbox" id="fOnlyAttach"><span>Only messages with files</span>
+      </label>
+    </div>
+  </details>
+
+  <div class="tabs">
+    <button id="tab-server" data-tab="server">Server</button>
+    <button id="tab-dms" data-tab="dms">DMs</button>
+    <button id="tab-import" data-tab="import">Import</button>
+    <button id="tab-settings" data-tab="settings">Settings</button>
+  </div>
+
+  <div class="panel" id="panel-server">
+    <div class="desc">Pick channels from this server. Format &amp; file options use your Settings defaults.</div>
+    <button id="scanBtn" class="secondary" disabled>Scan this server</button>
+    <div id="serverResult" style="display:none; margin-top:12px">
+      <div class="listhead">
+        <span id="selCount">0 selected</span>
+        <span><a id="selAll">All</a> · <a id="selNone">None</a></span>
+      </div>
+      <div id="chanlist" class="chanlist"></div>
+      <button id="serverExportBtn">Export selected</button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-dms">
+    <div class="desc">Load conversations, then export any row. Uses your Settings defaults.</div>
+    <button id="dmLoadBtn" class="secondary">Load my DMs</button>
+    <div id="dmResult" style="display:none; margin-top:12px">
+      <div class="listhead"><span id="dmCount">0 conversations</span></div>
+      <div id="dmlist" class="chanlist"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-import">
+    <div class="desc">Convert Discord's <b>Data Package</b> (Settings → Privacy → Request Data) into readable files. No login needed.</div>
+    <button id="importOpenBtn" class="secondary">Open converter</button>
+  </div>
+
+  <div class="panel" id="panel-settings">
+    <div class="settings-group">
+      <h3>Export defaults</h3>
+      <p class="hint">Used for channel, server, and DM exports.</p>
+      <label for="prefFormat">Format</label>
+      <select id="prefFormat">
+        <option value="html">HTML — readable</option>
+        <option value="json">JSON — raw</option>
+        <option value="txt">TXT — plain text</option>
+        <option value="csv">CSV — spreadsheet</option>
+      </select>
+      <label class="check" for="prefWithFiles"><input type="checkbox" id="prefWithFiles"><span>Download attached files</span></label>
+      <label class="check" for="prefThreads"><input type="checkbox" id="prefThreads" checked><span>Include threads (server)</span></label>
+      <label class="check" for="prefArchived"><input type="checkbox" id="prefArchived" checked><span>Include archived threads (server)</span></label>
+    </div>
+    <div class="settings-group">
+      <h3>Bot token (optional)</h3>
+      <p class="hint">For servers where a bot has Read Message History. Stored in this browser session only.</p>
+      <label class="check" for="prefUseBot"><input type="checkbox" id="prefUseBot"><span>Use bot token</span></label>
+      <label for="botTokenInput">Token</label>
+      <input type="password" id="botTokenInput" placeholder="Paste bot token" autocomplete="off">
+      <button id="saveBotBtn" class="secondary">Save token</button>
+    </div>
+    <div class="settings-group">
+      <h3>Privacy</h3>
+      <button id="revokeBtn" class="danger">Revoke consent &amp; clear session</button>
+      <div class="foot" style="margin-top:10px"><a id="privacyLink" href="privacy-policy.html" target="_blank" rel="noreferrer">Privacy policy</a></div>
+    </div>
+  </div>
+
+  <div id="status" class="status"></div>
+  <div id="bar" class="bar"><i></i></div>
+  <div class="foot">Not affiliated with Discord Inc.</div>
+</div>
+<div id="consent" class="consent" hidden>
+  <h2>What Distools reads</h2>
+  <p>When you agree below, Distools may read your Discord <b>session authorization header</b> from API requests your browser already sends to discord.com, so it can call Discord's API for the channel, DM or server you choose to export.</p>
+  <p>It also reads the <b>messages, attachments, author names and reactions</b> you export. Everything stays on this device. Nothing is sent to any server other than Discord's own API.</p>
+  <p>The session header is kept in browser <b>session storage</b> for up to 30 minutes while you use the extension. It is cleared when you close the browser, reload or update this extension, or when Discord rejects the session. It is never written into exported files.</p>
+  <label class="check" for="consentOk"><input type="checkbox" id="consentOk"><span>I understand and agree</span></label>
+  <button id="consentBtn" disabled>Continue</button>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
